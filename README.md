@@ -17,41 +17,8 @@ The homelab environment consisted of three primary virtual machines running in V
 
 The Windows endpoint and Wazuh server were connected through a private virtual network to enable secure log collection and monitoring. Sysmon events, Windows Security events, and Wazuh agent telemetry were collected and analysed through the Wazuh Dashboard for threat detection and investigation.
 
-An additional **Metasploitable** virtual machine was prepared for future vulnerability assessment and attack simulation activities; however, it was not used in the detection scenarios documented in this project.
-
 ## Technologies Used
-### Virtualization
-
-* Oracle VirtualBox
-
-### Operating Systems
-
-* Windows 11
-* Ubuntu Server
-* Kali Linux
-* Metasploitable (prepared for future testing)
-
-### Security Monitoring
-
-* Wazuh
-* Sysmon
-
-### Threat Hunting & Analysis
-
-* Wazuh Dashboard
-* MITRE ATT&CK Framework
-
-### Networking & Security Tools
-
-* Nmap
-* Windows Event Viewer
-* PowerShell
-* Command Prompt
-
-### Documentation
-
-* GitHub
-* Draw.io
+VirtualBox, Windows 11, Ubuntu Server, Kali Linux, Wazuh, Sysmon, MITRE ATT&CK.
 
 ## Dashboard Overview
 The Wazuh Dashboard served as the central interface for monitoring, alert analysis, and threat hunting activities throughout the project. Security events collected from the Windows 11 endpoint were forwarded to the Wazuh server, where they were indexed, correlated, and visualized.
@@ -83,7 +50,7 @@ Examples of mapped detections included:
 The ATT&CK framework provided a structured method for understanding attacker behaviour and validating that security events were being properly classified within the SIEM environment.
 
 ## Detection Scenarios
-The following detection scenarios were executed to validate log collection, alert generation, threat hunting workflows, and MITRE ATT&CK mapping within the homelab environment.
+Six attack simulations and one false-positive investigation, run to check log collection, alert generation and ATT&CK mapping.
 
 ### Scenario 1 – PowerShell Execution Detection
 
@@ -166,7 +133,6 @@ For detailed project documentation, see:
 ## Future Improvements
 Future improvements for this homelab include:
 
-* Expanding attack simulations using Metasploitable and additional vulnerable systems.
 * Creating custom Wazuh dashboards and visualizations for security monitoring.
 * Integrating additional security tools and log sources.
 * Developing custom detection rules for specific attack techniques.
