@@ -111,14 +111,7 @@ Investigated Windows Update-related activity that initially appeared suspicious 
 
 ### Scenario 7 – PowerShell File Download (T1105)
 
-**What I ran:** the exact command, and from which machine
-**Alert:** Wazuh rule ID, rule description, severity level, timestamp
-**Telemetry behind it:** Sysmon event IDs (for example 1, 3, 11), process image, parent process, command line, destination IP/URL
-**How I investigated:** the dashboard filters or queries I used, in order
-**What I found:** the process chain and the file written to disk, with a screenshot
-**Verdict:** true positive, and why
-**Gap:** what would have been missed if Sysmon wasn't installed
-**Response I'd recommend:** isolate the host, collect the file hash, block the destination
+Used PowerShell to download a file to the Windows 11 endpoint. Wazuh raised a high-severity alert mapped to T1105 (Ingress Tool Transfer), which I investigated in the dashboard.
 
 ## Threat Hunting Activities
 Threat hunting activities were conducted using the Wazuh Dashboard to identify, investigate, and validate security events generated during testing. Searches were performed across collected endpoint telemetry, Windows Security logs, and Sysmon events to analyse attacker behaviour and verify alert accuracy.
