@@ -46,12 +46,6 @@ Tools:
 * Nmap
 * PowerShell-based testing activities
 
-### Metasploitable
-
-Purpose:
-
-* Prepared for future vulnerability assessment and attack simulation activities
-
 ## Log Collection Flow
 
 Windows 11 generated Sysmon and Windows Security events.
