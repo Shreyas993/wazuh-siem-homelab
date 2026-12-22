@@ -6,8 +6,6 @@ This project demonstrates the implementation of a Security Information and Event
 
 The lab environment was configured with a Windows 11 endpoint running Sysmon and the Wazuh agent, a dedicated Wazuh server for log collection and analysis, and a Kali Linux machine for attack simulation. Multiple attack scenarios were executed, including PowerShell activity, account manipulation, account discovery, agent disconnection, and file download activity. The resulting telemetry was analysed through the Wazuh dashboard to validate detections and investigate security events.
 
-This project provided practical experience in endpoint monitoring, log analysis, threat hunting, SIEM administration, and security event investigation.
-
 ## Lab Environment
 The homelab environment consisted of three primary virtual machines running in VirtualBox:
 
@@ -78,7 +76,7 @@ Investigated Windows Update-related activity that initially appeared suspicious 
 
 ### Scenario 7 – PowerShell File Download (T1105)
 
-Used PowerShell to download a file to the Windows 11 endpoint. Wazuh raised a high-severity alert mapped to T1105 (Ingress Tool Transfer), which I investigated in the dashboard.
+Used PowerShell to download a file to the Windows 11 endpoint. Wazuh raised a high-severity alert mapped to T1105 (Ingress Tool Transfer), which was investigated in the dashboard.
 
 ## Threat Hunting Activities
 Threat hunting activities were conducted using the Wazuh Dashboard to identify, investigate, and validate security events generated during testing. Searches were performed across collected endpoint telemetry, Windows Security logs, and Sysmon events to analyse attacker behaviour and verify alert accuracy.
@@ -104,21 +102,18 @@ During the development of the homelab, several technical challenges were encount
 * Some attack simulations generated logs without producing corresponding alerts, highlighting the difference between log collection and detection.
 * False positive alerts required additional investigation to determine whether activity was malicious or legitimate.
 
-Resolving these issues provided valuable experience in SIEM troubleshooting, log analysis, and security monitoring operations.
-
 ## Lessons Learned
-This project provided practical experience in building and operating a SIEM environment for security monitoring and threat detection.
 
 Key lessons learned included:
 
-* Effective monitoring depends on proper telemetry collection and configuration.
-* Logging does not automatically result in detection; alert rules and correlation are equally important.
-* The MITRE ATT&CK framework provides valuable context for understanding attacker behaviour.
-* False positives must be investigated before conclusions are drawn.
-* Endpoint visibility can be significantly improved through Sysmon configuration and log enrichment.
-* Threat hunting is an essential activity for validating detections and understanding security events.
+* Sysmon events being visible on the Windows endpoint did not guarantee they reached Wazuh; the collection pipeline had to be verified before any investigation could begin.
+* Log collection and alert generation are separate: some simulations produced logs without a corresponding alert.
+* Alerts that appear suspicious must be investigated before a verdict is reached, as the Windows Update DLL alerts showed.
+* Unsynchronised system clocks across the virtual machines complicated event correlation.
 
-The project also improved skills in Windows event analysis, SIEM administration, threat hunting, and security investigation workflows.
+## Next Step
+
+Since some simulations produced logs without alerts, the next step is to write a custom Wazuh rule for one of them and test whether it triggers.
 
 ## Additional Documentation
 
@@ -128,15 +123,3 @@ For detailed project documentation, see:
 * [Detection Scenarios](Documentation/Detection_Scenarios.md)
 * [Threat Hunting Activities](Documentation/Threat_Hunting.md)
 * [Lessons Learned](Documentation/Lessons_Learned.md)
-
-
-## Future Improvements
-Future improvements for this homelab include:
-
-* Creating custom Wazuh dashboards and visualizations for security monitoring.
-* Integrating additional security tools and log sources.
-* Developing custom detection rules for specific attack techniques.
-* Automating attack simulation and detection validation workflows.
-* Extending threat hunting activities using larger datasets and more advanced attack scenarios.
-
-These enhancements would further improve detection coverage, visibility, and practical SOC analysis capabilities.
